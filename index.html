@@ -22,16 +22,22 @@
     </div>
 
     <!-- Navigation -->
-    <nav class="navbar glass">
+    <nav class="navbar glass" id="navbar">
+        <div class="nav-progress" id="navProgress"></div>
         <div class="nav-content">
-            <a href="#" class="logo">Game<span> Designer</span></a>
-            <ul class="nav-links">
+            <a href="#hero" class="logo">Game<span> Designer</span></a>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#cv">CV</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button class="mobile-nav-toggle" id="mobileNavToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </nav>
 
@@ -40,9 +46,9 @@
         <!-- Hero Section -->
         <section id="hero" class="hero-section">
             <div class="hero-content">
-                <h1 class="title">Harsha Vardhan DVS</h1>
-                <h2 class="subtitle">Game Designer &amp; Level Designer</h2>
-                <div class="hero-cta">
+                <h1 class="title hero-anim" style="--anim-delay: 0.05s;">Harsha Vardhan DVS</h1>
+                <h2 class="subtitle hero-anim" style="--anim-delay: 0.16s;">Game Designer &amp; Level Designer</h2>
+                <div class="hero-cta hero-anim" style="--anim-delay: 0.28s;">
                     <a href="#projects" class="btn btn-primary">View Projects</a>
                     <a href="#cv" class="btn btn-secondary">View My CV</a>
                     <a href="#contact" class="btn btn-secondary">Get in Touch</a>
@@ -78,7 +84,7 @@
                 <!-- Project 1: Rogue Doodles -->
                 <div class="project-card glass reveal">
                     <div class="project-img">
-                        
+                        <img src="assets/rogue-doodles-cover.png" alt="Rogue Doodles">
                     </div>
                     <div class="project-info">
                         <h3>Rogue Doodles</h3>
@@ -135,22 +141,70 @@
         <!-- Skills Section -->
         <section id="skills" class="skills-section">
             <h2 class="section-title reveal">Skills &amp; Expertise</h2>
+            <p class="skills-subtitle reveal">Core disciplines shaped across my shipped &amp; prototype games</p>
             <div class="skills-container">
                 <div class="skills-category glass reveal" style="transition-delay: 0s;">
-                    <h3>Game Engines</h3>
+                    <h3>Level &amp; Spatial Design</h3>
                     <ul class="skills-list">
-                        <li>Unity 3D</li>
-                        <li>Unreal Engine 5</li>
-                        <li>Roblox Studio</li>
+                        <li>Level Layouts &amp; Flow</li>
+                        <li>Vertical Movement Pacing</li>
+                        <li>Obstacle Course Design</li>
                     </ul>
+                    <div class="skill-brief">
+                        <div class="skill-brief-divider"></div>
+                        <div class="skill-brief-item">
+                            <span class="skill-game-tag">Road To Ninja</span>
+                            <p>Crafted complex, multi-layered level layouts prioritizing vertical movement flow and dynamic enemy encounter spaces.</p>
+                        </div>
+                        <div class="skill-brief-item">
+                            <span class="skill-game-tag">Roblox Platformer</span>
+                            <p>Designed fast-paced obstacle courses in Roblox Studio with tight jump pacing, clear sightlines, and progressive difficulty.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="skills-category glass reveal" style="transition-delay: 0.1s;">
-                    <h3>Design &amp; Documentation</h3>
+
+                <div class="skills-category glass reveal" style="transition-delay: 0.08s;">
+                    <h3>Game &amp; Systems Design</h3>
                     <ul class="skills-list">
-                        <li>System Design &amp; Balancing</li>
-                        <li>Level &amp; Spatial Design</li>
+                        <li>Combat &amp; Progression Systems</li>
+                        <li>Mechanics Tuning &amp; Balancing</li>
                         <li>Game Design Documents (GDD)</li>
                     </ul>
+                    <div class="skill-brief">
+                        <div class="skill-brief-divider"></div>
+                        <div class="skill-brief-item">
+                            <span class="skill-game-tag">Road To Ninja</span>
+                            <p>Designed and balanced combat mechanics, enemy encounters, and player progression systems across the action-adventure loop.</p>
+                        </div>
+                        <div class="skill-brief-item">
+                            <span class="skill-game-tag">Roblox Platformer</span>
+                            <p>Built responsive platforming mechanics and obstacle rhythms tuned for satisfying player movement and replayability.</p>
+                        </div>
+                        <div class="skill-brief-item">
+                            <span class="skill-game-tag">Design Practice</span>
+                            <p>Authored structured Game Design Documents (GDDs) to turn core concepts into clear, testable mechanics.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skills-category glass reveal" style="transition-delay: 0.16s;">
+                    <h3>2D Concept Art &amp; Engines</h3>
+                    <ul class="skills-list">
+                        <li>2D Character &amp; Prop Concepts</li>
+                        <li>Roblox Studio</li>
+                        <li>Unity 3D &amp; Unreal Engine 5</li>
+                    </ul>
+                    <div class="skill-brief">
+                        <div class="skill-brief-divider"></div>
+                        <div class="skill-brief-item">
+                            <span class="skill-game-tag">Rogue Doodles</span>
+                            <p>Created hand-drawn 2D concept art and visual direction for playable characters, quirky enemies, weapons, and experience orbs.</p>
+                        </div>
+                        <div class="skill-brief-item">
+                            <span class="skill-game-tag">Game Engines</span>
+                            <p>Hands-on level and mechanic implementation in Roblox Studio alongside design workflows in Unity 3D and Unreal Engine 5.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -233,6 +287,11 @@
     <footer class="footer">
         <p>&copy; 2026 Harsha Vardhan DVS. Crafted with passion.</p>
     </footer>
+
+    <!-- Smooth Back to Top Button -->
+    <button id="backToTopBtn" class="back-to-top glass" aria-label="Back to top" title="Back to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
 
     <!-- Modals -->
     <!-- Modal 1: Rogue Doodles -->
